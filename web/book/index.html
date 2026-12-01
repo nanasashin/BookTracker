@@ -10,22 +10,42 @@
 
     <div class="main-details">
         <div class="cover">
-            <label for="book-cover-input">Book Cover Input</label>
+            <label for="book-cover-input">Book Cover</label>
             <input type="file" id="book-cover-input" name="book-cover" accept="image/png, image/jpeg">
         </div>
         <div class="details">
-            <label for="book-title-input">Book Title</label>
-            <input type="text" id="book-title-input" name="book-title">
-        
-            <label for="book-author-input">Book Author</label>
-            <input type="text" name="book-author-input" id="book-author">
-            
-            <label for="book-genre-input">Book Genre</label>
-            <input type="text" name="book-genre-input" id="book-genre">        
+            <ul id="details">
+                <li>
+                    <input type="text" id="book-title-input" name="book-title">
+                </li>
+                <li>
+                    <label for="book-title-input">Book Title</label>
+                </li>
+                <li>
+                    <input type="text" name="book-author-input" id="book-author">
+                </li>
+                <li>
+                    <label for="book-author-input">Book Author</label>
+                </li>
+                <li>
+                    <input type="text" name="book-genre-input" id="book-genre">        
+                </li>
+                <li>
+                    <label for="book-genre-input">Book Genre</label>
+                </li>
+            </ul>
         </div>
     </div>
-
-    <button id="save-book">Save Book</button>
+    <div id="sub-details">
+        <ul id="sub">
+            <li class="underlined"><p>Sub Genre</p></li>
+            <li class="underlined"><p>Book Details</p></li>
+            <li class="underlined"><p>User Details</p></li>
+        </ul>
+    </div>
+    <div id="button-section">
+        <button id="save-book">Save Book</button>
+    </div>
 
     <script src="/script.js?v=1.1"></script>
 </body>

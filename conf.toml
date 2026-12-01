@@ -11,3 +11,6 @@ book="/book"
 
 [mount]
 book="web/book"
+
+[dir]
+book_cover="database/book_cover"
