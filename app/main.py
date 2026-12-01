@@ -1,29 +1,28 @@
-from pathlib import Path
-import tomllib
+import table
 
+from pathlib import Path
+from typing import Annotated
 from contextlib import asynccontextmanager
 
+from db import Database
+from config import get_config
+
 from fastapi import FastAPI
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 
-from sqlmodel import SQLModel
+BASE_DIR = Path(__file__).resolve().parent.parent
 
-from database import create_db_and_tables, get_engine
-from table import * 
+cfg = get_config(BASE_DIR / "conf.toml")
+db = Database(BASE_DIR / cfg["database"]["host"])
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    create_db_and_tables()
-
+    db.create_db_and_tables()
     yield
 
 app = FastAPI(lifespan=lifespan)
-BASE_DIR = Path(__file__).resolve().parent.parent
-
-with open(BASE_DIR / "conf.toml", "rb") as f:
-    cfg = tomllib.load(f)
 
 app.add_middleware(
     CORSMiddleware,
@@ -33,13 +32,11 @@ app.add_middleware(
 )
 
 @app.get("/")
-async def root():
-    return FileResponse(BASE_DIR / cfg["html"]["book"])
-
+def root():
+    return RedirectResponse(url=cfg["path"]["book"])
 
 @app.get("/external/jquery")
 async def jquery():
     return FileResponse(BASE_DIR / cfg["import"]["jquery"])
 
-app.mount("/", StaticFiles(directory=BASE_DIR / "web" / "book" , html=True), name="static")
-
+app.mount(cfg["path"]["book"], StaticFiles(directory=BASE_DIR / cfg["mount"]["book"], html=True), name="static")
