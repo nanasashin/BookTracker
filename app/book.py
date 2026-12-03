@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from table import Book
+from table.base import Book
 
 router = APIRouter(
 	prefix="/book",
