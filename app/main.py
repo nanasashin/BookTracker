@@ -1,4 +1,4 @@
-from app.table.base import Book
+from app.table.tables import Book
 
 from pathlib import Path
 from typing import Annotated

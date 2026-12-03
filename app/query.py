@@ -1,5 +1,5 @@
 from sqlmodel import Session
-from app.table.base import Book
+from app.table.tables import Book
 
 class BookCreate:
 	pass
