@@ -1,57 +1,47 @@
 from sqlmodel import SQLModel, Field, Relationship, JSON
 from typing import Optional
 
-class Date(SQLModel):
-    year: int
-    month: int
-    date: int
+from models.book import BookBase
+from models.utils import Date
 
 class BookSubgenreLink(SQLModel, table=True):
     book_id: int | None = Field(
-        default=None, 
-        foreign_key="book.id", 
-        primary_key=True
+        default=None, primary_key=True,
+        foreign_key="book.id"
     )
     sub_genre_id: int | None = Field(
-        default=None, 
-        foreign_key="subgenre.id", 
-        primary_key=True
+        default=None, primary_key=True,
+        foreign_key="subgenre.id" 
     )
 
 class BookTropeLink(SQLModel, table=True):
     book_id: int | None = Field(
-        default=None, 
-        foreign_key="book.id", 
-        primary_key=True
+        default=None, primary_key=True,
+        foreign_key="book.id"
     )
     trope_id: int | None = Field(
-        default=None, 
+        default=None, primary_key=True,
         foreign_key="trope.id", 
-        primary_key=True
     )
 
 class BookAuthorLink(SQLModel, table=True):
     user_id: int | None = Field(
-        default=None, 
+        default=None, primary_key=True,
         foreign_key="user.id", 
-        primary_key=True
     )
     author_id: int | None = Field(
-        default=None, 
+        default=None, primary_key=True,
         foreign_key="author.id", 
-        primary_key=True
     )
 
 class UserBookLink(SQLModel, table=True):
     user_id: int | None = Field(
-        default=None,
+        default=None, primary_key=True,
         foreign_key="user.id", 
-        primary_key=True
     )
     book_id: int | None = Field(
-        default=None, 
+        default=None, primary_key=True,
         foreign_key="book.id", 
-        primary_key=True
     )
     finished: bool
     review: float
@@ -65,7 +55,6 @@ class Format:
         primary_key=True
     )
     name: str
-
     books: list["Book"] | None = Relationship (
         back_populates="format",
     )
@@ -124,46 +113,40 @@ class Series(SQLModel, table=True):
         primary_key=True
     )
     name: str
-    books: list["Book"] | None = Relationship(back_populates="series")
-
-class Book(SQLModel, table=True):
-    id: int | None = Field(
-        default=None, 
-        primary_key=True
+    books: list["Book"] | None = Relationship(
+        back_populates="series"
     )
-    title: str
-    genre: str
-    format: str
-    book_order: int
-    page_count: int
-    cover_url: str
 
+class Book (BookBase, table=True):
+    id: int | None = Field (
+        default=None, primary_key=True
+    )
     users: list["User"] | None = Relationship (
-        back_populates="books",
-        link_model=UserBookLink
+        back_populates="books", link_model=UserBookLink
     )
-    series: Optional["Series"] = Relationship (back_populates="books")
-    publisher: Optional["Publisher"] = Relationship (back_populates="books")
-    format: Optional["Format"] = Relationship (back_populates="books")
     sub_genre: list["Subgenre"] | None = Relationship (
-        back_populates="books",
-        link_model=BookSubgenreLink
+        back_populates="books", link_model=BookSubgenreLink
     )
     trope: list["Trope"] | None = Relationship (
-        back_populates="books",
-        link_model=BookTropeLink
+        back_populates="books", link_model=BookTropeLink
     )    
     authors: list["Author"] = Relationship (
-        back_populates="books",
-        link_model=BookAuthorLink
+        back_populates="books", link_model=BookAuthorLink
+    )
+    series: Optional["Series"] = Relationship (
+        back_populates="books"
+    )
+    publisher: Optional["Publisher"] = Relationship (
+        back_populates="books"
+    )
+    format: Optional["Format"] = Relationship (
+        back_populates="books"
     )
     
 class User(SQLModel, table=True):
     id: int | None = Field(
-        default=None, 
-        primary_key=True
+        default=None, primary_key=True
     )
     books: list["Book"] | None = Relationship(
-        back_populates="users",
-        link_model=UserBookLink
+        back_populates="users", link_model=UserBookLink
     )
