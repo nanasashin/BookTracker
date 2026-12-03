@@ -1,6 +1,6 @@
 from sqlmodel import SQLModel, Field, JSON
 
-from models.link.user_book import UserBookBase
+from table.models.link.user_book import UserBookBase
 
 class BookSubgenre(SQLModel, table=True):
     book_id: int | None = Field(

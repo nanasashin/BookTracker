@@ -1,17 +1,17 @@
 from sqlmodel import Field, Relationship
 from typing import Optional
 
-from models.base.book import BookBase
-from models.base.user import UserBase
-from models.base.trope import TropeBase
-from models.base.sub_genre import SubGenreBase
-from models.base.series import SeriesBase
-from models.base.publisher import PublisherBase
-from models.base.format import FormatBase
-from models.base.author import AuthorBase
-from models.base.age_rating import AgeRatingBase
+from table.models.base.book import BookBase
+from table.models.base.user import UserBase
+from table.models.base.trope import TropeBase
+from table.models.base.sub_genre import SubGenreBase
+from table.models.base.series import SeriesBase
+from table.models.base.publisher import PublisherBase
+from table.models.base.format import FormatBase
+from table.models.base.author import AuthorBase
+from table.models.base.age_rating import AgeRatingBase
 
-from link import *
+from table.link import *
 
 class Format(FormatBase, table=True):
     id: int | None = Field (
